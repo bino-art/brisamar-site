@@ -21,35 +21,19 @@
 <div id="casca-topo"></div>
 <main>
 
-<!-- 1. Abertura cinematográfica: as fotos trocam conforme a rolagem -->
-<section class="cine" id="cine" aria-label="Apresentação da casa">
-  <div class="cine-palco">
-    <div class="cine-fotos" id="cine-fotos" aria-hidden="true"></div>
-    <div class="cine-veu"></div>
-    <div class="cine-texto">
-      <span class="cine-olho">Brisa Mar Imóveis · Casa à venda · Rio Grande/RS</span>
-      <h1>Casa com área gourmet, garagem coberta e pátio</h1>
-      <p class="cine-leg" id="cine-leg" aria-live="off"></p>
-      <div class="cine-acoes">
-        <a class="btn sol" data-zap="hero" href="#" target="_blank" rel="noopener">IC_ZAP Agendar visita</a>
-        <button type="button" class="btn-fantasma" id="ver-fotos">Ver as fotos (23)</button>
-      </div>
-    </div>
-    <div class="cine-prog" aria-hidden="true"><span id="cine-n">01</span><i><b id="cine-b"></b></i><span>05</span><em>Role</em></div>
-  </div>
-</section>
-
 <!-- 2. Resumo -->
 <section class="resumo" aria-label="Resumo do imóvel">
   <div class="larg">
     <nav class="trilha" aria-label="Você está em"><a href="index.html">Início</a><span aria-hidden="true">›</span><a href="imoveis.html?pret=comprar">Comprar</a><span aria-hidden="true">›</span><a href="imoveis.html?pret=comprar&tipo=Casa">Casa</a><span aria-hidden="true">›</span><span aria-current="page">Rio Grande</span></nav>
+    <section class="galeria" id="galeria" aria-label="Fotos do imóvel"></section>
     <div class="resumo-topo">
       <div>
         <div class="selos-i"><span class="selo tour">Tour em vídeo</span><span class="selo az">À venda</span></div>
+        <h1>Casa com área gourmet, garagem coberta e pátio</h1>
         <p class="local-i">Rio Grande - RS · bairro: <span class="ph">a preencher</span> · Código <span class="ph">a preencher</span></p>
       </div>
       <div class="preco-i"><small>Comprar</small><b>Valor sob consulta <span class="ph">a preencher</span></b></div>
-      <div class="acoes-i"><button type="button" id="fav" aria-pressed="false" aria-label="Favoritar imóvel">♡</button><button type="button" id="comp" aria-label="Compartilhar imóvel">Compartilhar</button></div>
+      <div class="acoes-i"><a class="btn zap" data-zap="hero" href="#" target="_blank" rel="noopener">IC_ZAP Agendar visita</a><button type="button" id="ver-fotos">Ver as 23 fotos</button><button type="button" id="fav" aria-pressed="false" aria-label="Favoritar imóvel">♡</button><button type="button" id="comp" aria-label="Compartilhar imóvel">Compartilhar</button></div>
     </div>
     <dl class="ficha-i">
       <div><dt>Área construída</dt><dd><span class="ph">a preencher</span></dd></div>
@@ -81,14 +65,6 @@
   <div class="larg">
     <div class="cab-dif"><span class="olho">Diferenciais</span><h2 id="t-dif">O que faz esta casa diferente</h2></div>
     <div class="dif-lista" id="dif-lista"></div>
-  </div>
-</section>
-
-<!-- 5. Galeria -->
-<section class="sec areia" id="galeria-sec" aria-labelledby="t-gal">
-  <div class="larg">
-    <div class="cab-sec"><div><span class="olho">Fotos</span><h2 id="t-gal">Veja a casa por dentro e por fora</h2></div><button type="button" class="btn vaz" id="ver-fotos2">Ver as 23 fotos</button></div>
-    <section class="galeria" id="galeria" aria-label="Fotos do imóvel"></section>
   </div>
 </section>
 
