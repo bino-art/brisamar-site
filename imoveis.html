@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imóveis à venda no Cassino e em Rio Grande | Brisa Mar Imóveis</title>
+<meta name="description" content="Veja casas, sobrados, apartamentos e terrenos à venda no Cassino e em Rio Grande. Filtre por bairro, tipo, quartos e preço. Brisa Mar Imóveis, CRECI 71592.">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#00124d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300124d'/%3E%3Cpath d='M5 19c4-6 9-8 13-5 3 2 6 1 9-2-1 6-5 10-11 10-5 0-8-1-11-3Z' fill='%23a4d4ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-pagina="lista">
+<div id="casca-topo"></div>
+<main>
+<section class="topo-lista"><div class="larg"><h1 id="tit">Imóveis à venda no Cassino e em Rio Grande</h1><p id="cont" aria-live="polite">Carregando imóveis...</p></div></section>
+<div class="larg lista-grid">
+  <form class="filtros" id="filtros" aria-label="Filtros de imóveis" novalidate>
+    <h2>Filtros</h2>
+    <div class="grupo"><b>Quero</b><div class="radios"><label><input type="radio" name="pret" value="comprar">Comprar</label><label><input type="radio" name="pret" value="alugar">Alugar</label><label><input type="radio" name="pret" value="lancamento">Lançamentos</label></div></div>
+    <div class="grupo"><b>Tipo</b><div class="checks" id="g-tipo"></div></div>
+    <div class="campo"><label for="g-bairro">Localização</label><select id="g-bairro"></select></div>
+    <div class="campo"><label for="g-quartos">Quartos</label><select id="g-quartos"></select></div>
+    <div class="campo"><label for="g-vagas">Vagas</label><select id="g-vagas"></select></div>
+    <div class="campo"><label for="g-max">Preço máximo</label><select id="g-max"></select></div>
+    <label class="tag-sw"><input type="checkbox" id="g-mob">Só mobiliados</label>
+    <div class="campo"><label for="g-cod">Buscar por código</label><input id="g-cod" type="search" inputmode="numeric" placeholder="Ex.: 15" autocomplete="off"></div>
+    <button type="button" class="btn vaz peq" id="limpa">Limpar filtros</button>
+    <div class="fechar"><button type="button" class="btn azul fecha-filtros" style="width:100%">Ver imóveis</button></div>
+  </form>
+  <section aria-label="Resultados">
+    <div class="barra-res">
+      <button class="btn vaz peq btn-filtros" type="button" id="abre-filtros">Filtros</button>
+      <div class="campo"><label for="g-ordem">Ordenar por</label><select id="g-ordem" form="filtros"></select></div>
+    </div>
+    <div class="ativos" id="ativos" aria-label="Filtros ativos"></div>
+    <div class="grade" id="resultados"></div>
+    <div class="vazio" id="vazio" hidden><h2 style="font-size:24px">Nenhum imóvel com esses filtros</h2><p>Tente tirar algum filtro ou conte para a equipe o que você procura. Muitos imóveis ainda não estão no site.</p><a class="btn zap" id="vazio-zap" href="#" target="_blank" rel="noopener">Falar no WhatsApp</a></div>
+    <div class="mais" id="mais" hidden><button class="btn azul" type="button">Ver mais imóveis</button></div>
+  </section>
+</div>
+</main>
+<div id="casca-pe"></div>
+<script src="catalogo.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
