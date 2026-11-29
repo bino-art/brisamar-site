@@ -37,7 +37,47 @@ function abreLb(i) {
   if (!lb.open) { if (lb.showModal) lb.showModal(); else lb.setAttribute('open', ''); evento('GaleriaAberta', { foto: f.id }); }
 }
 $$('#galeria .m').forEach(function (b) { b.onclick = function () { abreLb(+b.dataset.i); }; });
-$('#ver-fotos').onclick = function () { abreLb(0); };
+$('#ver-fotos').onclick = function () { abreLb(0); }; $('#ver-fotos2').onclick = function () { abreLb(0); };
+
+/* ---------- abertura: as fotos trocam conforme a rolagem ---------- */
+var CINE = [['garagem-1', 'Chegar em casa.'], ['sala-3', 'A sala de entrada.'], ['hall-2', 'Um hall que liga tudo.'], ['gourmet-2', 'Churrasco em casa.'], ['patio-1', 'E ainda tem pátio.']];
+(function () {
+  var cena = $('#cine'), palco = $('.cine-palco'), leg = $('#cine-leg'), at = -1, reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $('#cine-fotos').innerHTML = CINE.map(function (c, k) { var f = FOTOS[porId[c[0]]]; return '<img src="' + esc(f.src) + '" alt="" width="1080" height="1440" decoding="async"' + (k === 0 ? ' fetchpriority="high"' : '') + '>'; }).join('');
+  var ims = $$('#cine-fotos img');
+  function mostra(i) {
+    if (i === at) return; var primeira = at < 0; at = i;
+    ims.forEach(function (im, k) { im.classList.toggle('on', k === i); });
+    $('#cine-n').textContent = '0' + (i + 1); $('#cine-b').style.width = ((i + 1) / CINE.length * 100) + '%';
+    if (primeira) { leg.textContent = CINE[i][1]; return; }
+    leg.classList.add('troca'); setTimeout(function () { leg.textContent = CINE[i][1]; leg.classList.remove('troca'); }, 220);
+  }
+  function rola() {
+    if (reduz) { mostra(0); return; }
+    /* o palco gruda a 72 px do topo (altura do cabeçalho) e solta quando a cena acaba */
+    var r = cena.getBoundingClientRect(), total = r.height - palco.offsetHeight;
+    var p = total > 0 ? Math.min(.9999, Math.max(0, (72 - r.top) / total)) : 0;
+    mostra(Math.floor(p * CINE.length));
+  }
+  addEventListener('scroll', rola, { passive: true }); addEventListener('resize', rola); rola();
+  window.__cineEstado = function () { return at; };
+})();
+
+/* ---------- diferenciais ---------- */
+var DIF = [
+  ['Área gourmet', 'Churrasqueira de tijolos e fogão a lenha no mesmo ambiente. Dá para cozinhar e receber sem sair de casa.', 'gourmet-2', 'gourmet'],
+  ['Garagem coberta', 'Garagem com portão automático, ligada ao pátio dos fundos.', 'garagem-3', 'garagem'],
+  ['Pátio nos fundos', 'Com depósito e banheiro externo, para guardar o que precisa e aproveitar o espaço.', 'patio-1', 'patio'],
+  ['Espaço para morar', 'Dois quartos, um cômodo extra que pode virar escritório, quarto de hóspedes ou ateliê, e lavanderia separada.', 'quarto-1', 'quarto']
+];
+$('#dif-lista').innerHTML = DIF.map(function (d, k) {
+  var i = porId[d[2]], f = FOTOS[i];
+  return '<article class="dif"><div class="dif-txt"><div><span class="dif-n">0' + (k + 1) + ' · Diferencial</span><h3>' + esc(d[0]) + '</h3><p>' + esc(d[1]) + '</p></div>' +
+    '<button type="button" class="dif-link" data-i="' + i + '">Ver fotos</button></div>' +
+    '<button type="button" class="dif-foto" data-i="' + i + '" aria-label="Abrir foto: ' + esc(f.comodo) + '"><img src="' + esc(f.src) + '" alt="' + esc(f.alt) + '" width="1080" height="1440" loading="lazy"></button></article>';
+}).join('');
+$$('#dif-lista [data-i]').forEach(function (b) { b.onclick = function () { abreLb(+b.dataset.i); }; });
+(function () { var f = FOTOS[porId['sala-1']]; var im = $('#foto-comod'); im.src = f.src; im.alt = f.alt; })();
 $('#lb-x').onclick = function () { lb.close(); };
 $('#lb-ant').onclick = function () { abreLb(li - 1); }; $('#lb-prox').onclick = function () { abreLb(li + 1); };
 lb.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') abreLb(li - 1); else if (e.key === 'ArrowRight') abreLb(li + 1); });

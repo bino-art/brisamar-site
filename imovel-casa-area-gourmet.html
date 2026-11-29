@@ -12,7 +12,7 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300124d'/%3E%3Cpath d='M5 19c4-6 9-8 13-5 3 2 6 1 9-2-1 6-5 10-11 10-5 0-8-1-11-3Z' fill='%23a4d4ff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/casa/garagem-1.webp" fetchpriority="high">
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="imovel.css">
@@ -20,93 +20,151 @@
 <body data-pagina="imovel">
 <div id="casca-topo"></div>
 <main>
-<div class="larg">
-  <nav class="trilha" aria-label="Você está em"><a href="index.html">Início</a><span aria-hidden="true">›</span><a href="imoveis.html?pret=comprar">Comprar</a><span aria-hidden="true">›</span><a href="imoveis.html?pret=comprar&tipo=Casa">Casa</a><span aria-hidden="true">›</span><span aria-current="page">Rio Grande</span></nav>
 
-  <section class="galeria" id="galeria" aria-label="Fotos do imóvel"></section>
-  <nav class="ancoras" aria-label="Seções do imóvel">
-    <button type="button" id="ver-fotos">Fotos (23)</button><a href="#tour">Tour em vídeo</a><a href="#planta">Planta</a><a href="#local">Localização</a>
-  </nav>
+<!-- 1. Abertura cinematográfica: as fotos trocam conforme a rolagem -->
+<section class="cine" id="cine" aria-label="Apresentação da casa">
+  <div class="cine-palco">
+    <div class="cine-fotos" id="cine-fotos" aria-hidden="true"></div>
+    <div class="cine-veu"></div>
+    <div class="cine-texto">
+      <span class="cine-olho">Brisa Mar Imóveis · Casa à venda · Rio Grande/RS</span>
+      <h1>Casa com área gourmet, garagem coberta e pátio</h1>
+      <p class="cine-leg" id="cine-leg" aria-live="off"></p>
+      <div class="cine-acoes">
+        <a class="btn sol" data-zap="hero" href="#" target="_blank" rel="noopener">IC_ZAP Agendar visita</a>
+        <button type="button" class="btn-fantasma" id="ver-fotos">Ver as fotos (23)</button>
+      </div>
+    </div>
+    <div class="cine-prog" aria-hidden="true"><span id="cine-n">01</span><i><b id="cine-b"></b></i><span>05</span><em>Role</em></div>
+  </div>
+</section>
 
-  <div class="imovel-grid">
-    <article>
-      <header class="cab-imovel">
+<!-- 2. Resumo -->
+<section class="resumo" aria-label="Resumo do imóvel">
+  <div class="larg">
+    <nav class="trilha" aria-label="Você está em"><a href="index.html">Início</a><span aria-hidden="true">›</span><a href="imoveis.html?pret=comprar">Comprar</a><span aria-hidden="true">›</span><a href="imoveis.html?pret=comprar&tipo=Casa">Casa</a><span aria-hidden="true">›</span><span aria-current="page">Rio Grande</span></nav>
+    <div class="resumo-topo">
+      <div>
         <div class="selos-i"><span class="selo tour">Tour em vídeo</span><span class="selo az">À venda</span></div>
-        <h1>Casa com área gourmet, garagem coberta e pátio</h1>
-        <p class="local-i">Rio Grande - RS · bairro: <span class="ph">a preencher</span></p>
-        <div class="acoes-i"><span class="cod-i">Código <span class="ph">a preencher</span></span><button type="button" id="fav" aria-pressed="false" aria-label="Favoritar imóvel">♡</button><button type="button" id="comp" aria-label="Compartilhar imóvel">Compartilhar</button></div>
-      </header>
-
+        <p class="local-i">Rio Grande - RS · bairro: <span class="ph">a preencher</span> · Código <span class="ph">a preencher</span></p>
+      </div>
       <div class="preco-i"><small>Comprar</small><b>Valor sob consulta <span class="ph">a preencher</span></b></div>
+      <div class="acoes-i"><button type="button" id="fav" aria-pressed="false" aria-label="Favoritar imóvel">♡</button><button type="button" id="comp" aria-label="Compartilhar imóvel">Compartilhar</button></div>
+    </div>
+    <dl class="ficha-i">
+      <div><dt>Área construída</dt><dd><span class="ph">a preencher</span></dd></div>
+      <div><dt>Terreno</dt><dd><span class="ph">a preencher</span></dd></div>
+      <div><dt>Quartos</dt><dd>2 <span class="conf">a confirmar</span></dd></div>
+      <div><dt>Banheiros</dt><dd>2 <span class="conf">a confirmar</span></dd></div>
+      <div><dt>Vagas</dt><dd>Garagem coberta</dd></div>
+      <div><dt>Ambientes</dt><dd>13 <span class="conf">a confirmar</span></dd></div>
+    </dl>
+  </div>
+</section>
 
-      <dl class="ficha-i">
-        <div><dt>Área construída</dt><dd><span class="ph">a preencher</span></dd></div>
-        <div><dt>Área do terreno</dt><dd><span class="ph">a preencher</span></dd></div>
-        <div><dt>Quartos</dt><dd>2 <span class="conf">a confirmar</span></dd></div>
-        <div><dt>Banheiros</dt><dd>2 · 1 interno e 1 externo <span class="conf">a confirmar</span></dd></div>
-        <div><dt>Vagas</dt><dd>Garagem coberta, portão automático</dd></div>
-        <div><dt>Ambientes</dt><dd>13 <span class="conf">a confirmar</span></dd></div>
-      </dl>
+<!-- 3. Frase de abertura -->
+<section class="frase" id="descricao" aria-labelledby="t-desc">
+  <div class="larg">
+    <span class="olho">A casa</span>
+    <h2 id="t-desc">Uma casa pensada para receber.</h2>
+    <div class="texto-i" id="texto-i">
+      <p>A Brisa Mar Imóveis apresenta uma casa em Rio Grande para quem gosta de receber e quer espaço para viver. A área gourmet, com churrasqueira de tijolos e fogão a lenha, é o grande destaque: dá para cozinhar e receber no mesmo ambiente.</p>
+      <p>A garagem é coberta, com portão automático, e se liga ao pátio dos fundos, que tem depósito e banheiro externo. Por dentro, são 2 quartos, um cômodo extra que pode virar escritório, quarto de hóspedes ou ateliê, e lavanderia separada.</p>
+    </div>
+    <i class="fio" aria-hidden="true"></i>
+    <p class="nota-previa">Texto de exemplo, escrito só com o que aparece nas fotos. <b>Revisar com a imobiliária</b> antes de publicar.</p>
+  </div>
+</section>
 
-      <section class="bloco" id="descricao" aria-labelledby="t-desc">
-        <h2 id="t-desc">Descrição</h2>
-        <div class="texto-i" id="texto-i">
-          <p>A Brisa Mar Imóveis apresenta uma casa em Rio Grande para quem gosta de receber e quer espaço para viver. A área gourmet, com churrasqueira de tijolos e fogão a lenha, é o grande destaque: dá para cozinhar e receber no mesmo ambiente.</p>
-          <p>A garagem é coberta, com portão automático, e se liga ao pátio dos fundos, que tem depósito e banheiro externo. Por dentro, são 2 quartos, um cômodo extra que pode virar escritório, quarto de hóspedes ou ateliê, e lavanderia separada.</p>
-          <p>Quer conhecer todos os detalhes? Assista ao tour em vídeo abaixo e chame a Brisa Mar Imóveis para agendar sua visita.</p>
-          <p class="assina">Brisa Mar Imóveis · O melhor da vida começa aqui<br>CRECI 71.592</p>
-        </div>
-        <p class="nota-previa">Texto de exemplo, escrito só com o que aparece nas fotos. <b>Revisar com a imobiliária</b> antes de publicar.</p>
-      </section>
+<!-- 4. Diferenciais em blocos escuros -->
+<section class="destaques" aria-labelledby="t-dif">
+  <div class="larg">
+    <div class="cab-dif"><span class="olho">Diferenciais</span><h2 id="t-dif">O que faz esta casa diferente</h2></div>
+    <div class="dif-lista" id="dif-lista"></div>
+  </div>
+</section>
 
-      <section class="bloco" aria-labelledby="t-com">
-        <h2 id="t-com">Comodidades do imóvel</h2>
-        <ul class="comod" id="comod">
-          <li>Área gourmet</li><li>Churrasqueira</li><li>Fogão a lenha</li><li>Garagem coberta</li><li>Portão automático</li><li>Pátio nos fundos</li>
-          <li>Depósito</li><li>Banheiro externo</li><li>Lavanderia separada</li><li>Cômodo extra (escritório, hóspedes ou ateliê)</li>
-        </ul>
-        <p class="nota-previa">Financiável: <span class="conf">a confirmar</span></p>
-      </section>
+<!-- 5. Galeria -->
+<section class="sec areia" id="galeria-sec" aria-labelledby="t-gal">
+  <div class="larg">
+    <div class="cab-sec"><div><span class="olho">Fotos</span><h2 id="t-gal">Veja a casa por dentro e por fora</h2></div><button type="button" class="btn vaz" id="ver-fotos2">Ver as 23 fotos</button></div>
+    <section class="galeria" id="galeria" aria-label="Fotos do imóvel"></section>
+  </div>
+</section>
 
-      <section class="bloco" id="tour" aria-labelledby="t-tour">
-        <h2 id="t-tour">Tour em vídeo</h2>
-        <div class="tour-bloco">
-          <div class="vtela" id="vtela">
-            <video id="vv0" muted playsinline preload="none" poster="img/casa/garagem-1.webp"></video>
-            <video id="vv1" muted playsinline preload="none"></video>
-            <div class="vsombra"></div>
-            <div class="vstories" id="vstories" aria-hidden="true"></div>
-            <div class="vlegenda" id="vlegenda" aria-live="polite"></div>
-            <div class="vbts"><button id="vpausa" type="button">Pausar</button><button id="vsom" type="button">Som desligado</button></div>
-            <div class="vcapa" id="vcapa"><b>Conheça a casa por dentro</b><span>Da rua ao pátio, em 5 trechos</span><button id="vcomeca" type="button">Assistir ao tour</button></div>
-            <div class="vfim" id="vfim" hidden><b>Gostou? Agende sua visita</b><a class="btn zap" data-zap="tour_fim" href="#" target="_blank" rel="noopener">Agendar pelo WhatsApp</a><button id="vdenovo" type="button">Ver de novo</button></div>
-          </div>
-          <div class="tour-txt">
-            <h3>Veja antes de visitar</h3>
-            <p>O vídeo percorre a casa em primeira pessoa. Assim você escolhe com calma se vale a visita.</p>
-            <ol class="trechos" id="trechos"></ol>
-            <p class="aviso-ia-i"><b>Vídeo gerado por inteligência artificial</b> a partir das fotos do imóvel. O que aparece entre uma foto e outra é interpolado e pode diferir da casa. Esta prévia tem 5 trechos; o tour completo passa por todos os ambientes.</p>
-          </div>
-        </div>
-      </section>
+<!-- 6. Comodidades -->
+<section class="sec" aria-labelledby="t-com">
+  <div class="larg dividido">
+    <figure class="dividido-foto"><img id="foto-comod" alt="" width="1080" height="1440" loading="lazy"></figure>
+    <div class="dividido-txt">
+      <span class="olho">Comodidades</span>
+      <h2 id="t-com">Tudo o que aparece nas fotos, em uma lista.</h2>
+      <ul class="comod" id="comod">
+        <li>Área gourmet</li><li>Churrasqueira</li><li>Fogão a lenha</li><li>Garagem coberta</li><li>Portão automático</li><li>Pátio nos fundos</li>
+        <li>Depósito</li><li>Banheiro externo</li><li>Lavanderia separada</li><li>Cômodo extra (escritório, hóspedes ou ateliê)</li>
+      </ul>
+      <p class="nota-previa">Financiável: <span class="conf">a confirmar</span></p>
+    </div>
+  </div>
+</section>
 
-      <section class="bloco" id="planta" aria-labelledby="t-planta">
-        <h2 id="t-planta">Planta da casa</h2>
-        <p class="apoio" style="margin:-6px 0 18px">Planta esquemática, sem medidas. Toque em um ambiente para ver as fotos.</p>
-        <div id="planta-svg" class="planta-i"></div>
-      </section>
+<!-- 7. Tour em vídeo -->
+<section class="tour-sec" id="tour" aria-labelledby="t-tour">
+  <div class="larg tour-bloco">
+    <div class="vtela" id="vtela">
+      <video id="vv0" muted playsinline preload="none" poster="img/casa/garagem-1.webp"></video>
+      <video id="vv1" muted playsinline preload="none"></video>
+      <div class="vsombra"></div>
+      <div class="vstories" id="vstories" aria-hidden="true"></div>
+      <div class="vlegenda" id="vlegenda" aria-live="polite"></div>
+      <div class="vbts"><button id="vpausa" type="button">Pausar</button><button id="vsom" type="button">Som desligado</button></div>
+      <div class="vcapa" id="vcapa"><b>Conheça a casa por dentro</b><span>Da rua ao pátio, em 5 trechos</span><button id="vcomeca" type="button">Assistir ao tour</button></div>
+      <div class="vfim" id="vfim" hidden><b>Gostou? Agende sua visita</b><a class="btn zap" data-zap="tour_fim" href="#" target="_blank" rel="noopener">Agendar pelo WhatsApp</a><button id="vdenovo" type="button">Ver de novo</button></div>
+    </div>
+    <div class="tour-txt">
+      <span class="olho">Tour em vídeo</span>
+      <h2 id="t-tour">Veja antes de visitar.</h2>
+      <p>O vídeo percorre a casa em primeira pessoa. Assim você escolhe com calma se vale a visita.</p>
+      <ol class="trechos" id="trechos"></ol>
+      <p class="aviso-ia-i"><b>Vídeo gerado por inteligência artificial</b> a partir das fotos do imóvel. O que aparece entre uma foto e outra é interpolado e pode diferir da casa. Esta prévia tem 5 trechos; o tour completo passa por todos os ambientes.</p>
+    </div>
+  </div>
+</section>
 
-      <section class="bloco" id="local" aria-labelledby="t-local">
-        <h2 id="t-local">Localização</h2>
-        <div class="local-i2">
-          <p><b>Rio Grande - RS</b></p>
-          <p>Bairro: <span class="ph">a preencher</span> · Endereço ou região: <span class="ph">a preencher</span></p>
-          <div class="mapa-ph">Mapa: <span class="ph">a preencher</span></div>
-          <p>Pontos próximos: <span class="ph">a preencher</span></p>
-        </div>
-      </section>
-    </article>
+<!-- 8. Planta -->
+<section class="sec areia" id="planta" aria-labelledby="t-planta">
+  <div class="larg dividido inv">
+    <div class="dividido-txt">
+      <span class="olho">Planta</span>
+      <h2 id="t-planta">Como a casa se organiza.</h2>
+      <p class="apoio">Planta esquemática, sem medidas. Toque em um ambiente para ver as fotos dele.</p>
+    </div>
+    <div id="planta-svg" class="planta-i"></div>
+  </div>
+</section>
 
+<!-- 9. Localização -->
+<section class="sec" id="local" aria-labelledby="t-local">
+  <div class="larg">
+    <span class="olho">Localização</span>
+    <h2 id="t-local">Rio Grande - RS</h2>
+    <div class="local-i2">
+      <p>Bairro: <span class="ph">a preencher</span> · Endereço ou região: <span class="ph">a preencher</span></p>
+      <div class="mapa-ph">Mapa: <span class="ph">a preencher</span></div>
+      <p>Pontos próximos: <span class="ph">a preencher</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- 10. Contato -->
+<section class="contato-sec" aria-labelledby="t-cont">
+  <div class="larg contato-grade">
+    <div class="contato-txt">
+      <span class="olho">Visita</span>
+      <h2>Vamos conhecer a casa?</h2>
+      <p>Chame a Brisa Mar Imóveis no WhatsApp e agende o melhor horário. Se preferir, deixe seu contato e a conversa começa com a mensagem pronta.</p>
+      <p class="corretor">Brisa Mar Imóveis · CRECI 71592</p>
+    </div>
     <aside class="contato-card" id="contato" aria-labelledby="t-cont">
       <div class="cc-topo"><small>Comprar</small><b>Valor sob consulta <span class="ph">a preencher</span></b><span>Código <span class="ph">a preencher</span></span></div>
       <a class="btn zap" data-zap="card" href="#" target="_blank" rel="noopener" style="width:100%">IC_ZAP Agendar visita pelo WhatsApp</a>
@@ -120,15 +178,16 @@
         <p class="peq-i">Ao enviar, você continua a conversa no WhatsApp com a mensagem pronta.</p>
       </form>
       <div class="ok-i" id="ok-i" hidden tabindex="-1"><h2 id="ok-t"></h2><p>Para adiantar, continue a conversa pelo WhatsApp. A mensagem já vai pronta.</p><a class="btn zap" data-zap="pos_formulario" id="ok-zap" href="#" target="_blank" rel="noopener" style="width:100%">Continuar no WhatsApp</a></div>
-      <p class="corretor">Brisa Mar Imóveis · CRECI 71592</p>
     </aside>
   </div>
+</section>
 
-  <section class="sec" aria-labelledby="t-par" style="padding-top:32px">
+<section class="sec" aria-labelledby="t-par">
+  <div class="larg">
     <div class="cab-sec"><div><span class="olho">Você também pode gostar</span><h2 id="t-par">Casas parecidas</h2></div><a class="btn vaz" href="imoveis.html?pret=comprar&tipo=Casa">Ver todas as casas</a></div>
     <div class="grade" id="parecidos"></div>
-  </section>
-</div>
+  </div>
+</section>
 </main>
 <div id="casca-pe"></div>
 
